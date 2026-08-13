@@ -279,7 +279,7 @@ Bagian ini secara sadar membedakan "cukup untuk assignment ini" vs
 
 ---
 
-## 10. Yang Sengaja Tidak Dibangun (untuk assignment ini)
+## 10. Yang Sengaja Tidak Didevelop (untuk assignment ini)
 
 - Role-based access control yang benar-benar membatasi endpoint (role sudah
   ada di data model, tapi belum di-enforce di controller manapun selain
