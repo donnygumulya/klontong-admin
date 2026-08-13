@@ -1,0 +1,28 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: klontong-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: klontong
+      POSTGRES_PASSWORD: klontong
+      POSTGRES_DB: klontong_admin
+    ports:
+      - '5432:5432'
+    volumes:
+      - klontong_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U klontong -d klontong_admin']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  klontong_pg_data:
+
+# NOTE: Only Postgres is containerized here. The backend and frontend are run
+# with `npm run start:dev` / `npm run dev` during development (fast iteration,
+# no rebuild-on-change friction). See "Deployment considerations" in the
+# Architecture Note for how this would be containerized for a real deploy.

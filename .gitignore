@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.output/
+.nuxt/
+.nitro/
+.cache/
+
+# Env files (never commit real secrets)
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+
+# Coverage
+coverage/
+
+# IDE
+.vscode/
+.idea/
+CLAUDE.md
+CLAUDE.md
+CLAUDE.md
